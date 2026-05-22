@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="tag">Portfolio Project</p>
+                <h1>Internship Application Tracker</h1>
+                <p class="subtitle">Track companies, roles, application status, dates and notes in one clean dashboard.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Applied</p>
+                <h2 id="appliedCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Interview</p>
+                <h2 id="interviewCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Selected</p>
+                <h2 id="selectedCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Rejected</p>
+                <h2 id="rejectedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="layout">
+            <div class="card form-card">
+                <h2 id="formTitle">Add Application</h2>
+
+                <form id="applicationForm">
+                    <input type="hidden" id="editId">
+
+                    <label>Company Name</label>
+                    <input type="text" id="company" placeholder="Example: Infosys" required>
+
+                    <label>Role</label>
+                    <input type="text" id="role" placeholder="Example: Web Developer Intern" required>
+
+                    <label>Application Date</label>
+                    <input type="date" id="date" required>
+
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <label>Notes</label>
+                    <textarea id="notes" placeholder="Write interview date, HR name, preparation notes..."></textarea>
+
+                    <button type="submit" class="btn primary-btn" id="submitBtn">Add Application</button>
+                    <button type="button" class="btn cancel-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+                </form>
+            </div>
+
+            <div class="card table-card">
+                <div class="table-header">
+                    <div>
+                        <h2>Applications</h2>
+                        <p>Search, filter and manage your internship applications.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search company or role...">
+                    <select id="filterStatus">
+                        <option value="All">All Status</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationList"></tbody>
+                    </table>
+                </div>
+
+                <p class="empty-message" id="emptyMessage">No applications found. Add your first internship application.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
